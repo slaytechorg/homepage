@@ -1,9 +1,10 @@
-// import Image from "next/image";
+import { Waitlist } from "./components/Waitlist";
+import WaitlistHero from "./components/WaitlistHero";
 
 export default function Home() {
-  return (
-    <div className="h-dvh flex justify-center items-center align-middle">
-      <div className="font-bold text-5xl">ST</div>
-    </div>
-  );
+  return <div>
+    {/* <WaitlistHero /> */}
+    <Waitlist/>
+  </div>
+   ;
 }
