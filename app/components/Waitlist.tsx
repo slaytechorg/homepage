@@ -45,7 +45,7 @@ export function Waitlist() {
   return (
     <>
       <div className="fixed top-4 right-4 sm:top-6 sm:right-6 md:top-8 md:right-8 z-50">
-        <AnimatedThemeToggler className="p-2 sm:p-2.5 md:p-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white dark:bg-black/10 dark:border-black/20 dark:text-black hover:bg-white/20 dark:hover:bg-black/20 transition-all duration-200" />
+        <AnimatedThemeToggler className="cursor-pointer p-2 sm:p-2.5 md:p-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white dark:bg-black/10 dark:border-black/20 dark:text-black hover:bg-white/20 dark:hover:bg-black/20 transition-all duration-200" />
       </div>
       <WavyBackground className="max-w-6xl mx-auto pb-20 sm:pb-32 md:pb-40 px-4 sm:px-6 lg:px-8 dark:bg-transparent">
         <div className="flex justify-center mb-4 sm:mb-5 md:mb-6 mt-2 sm:mt-0">
@@ -80,21 +80,21 @@ export function Waitlist() {
         {!success ? (
           <form
             onSubmit={handleSubmit}
-            className="flex flex-col sm:flex-row gap-3 sm:gap-2 bg-white dark:bg-gray-100 rounded-2xl sm:rounded-full max-w-2xl p-2 mx-auto mt-6 sm:mt-8 w-full shadow-xl"
+            className="flex flex-col sm:flex-row gap-3 sm:gap-2 bg-white/95 dark:bg-gray-50/95 backdrop-blur-sm rounded-2xl sm:rounded-full max-w-2xl p-2 mx-auto mt-6 sm:mt-8 w-full shadow-2xl border border-gray-200/50 dark:border-gray-300/50"
           >
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email address"
-              className="flex-1 px-5 py-4 text-base text-black placeholder:text-gray-400 rounded-xl sm:rounded-full outline-none bg-transparent focus:bg-gray-50 dark:focus:bg-gray-200 transition-colors"
+              className="flex-1 px-6 py-4 text-base text-black placeholder:text-gray-400 rounded-xl sm:rounded-full outline-none bg-transparent focus:bg-white/60 dark:focus:bg-white/80 transition-all duration-200 focus:ring-2 focus:ring-black/10 dark:focus:ring-black/20"
               required
               disabled={loading}
             />
             <button
               type="submit"
               disabled={loading}
-              className="px-8 py-4 text-base bg-black dark:bg-white text-white dark:text-black font-semibold rounded-xl sm:rounded-full cursor-pointer transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+              className="px-8 py-4 text-base bg-black dark:bg-gray-900 text-white font-semibold rounded-xl sm:rounded-full cursor-pointer transition-all duration-200 hover:scale-[1.02] hover:shadow-xl active:scale-[0.98] whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
             >
               {loading ? "Adding..." : "Join Waitlist"}
             </button>
