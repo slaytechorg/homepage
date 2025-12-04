@@ -1,16 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
+import { getSupabaseClient } from '@/lib/supabase';
+
+// Force dynamic rendering - prevents Next.js from trying to pre-render this route at build time
+export const runtime = 'edge'; // Use edge runtime for Cloudflare Pages
+export const dynamic = 'force-dynamic'; // Never statically optimize this route
 
 export async function POST(request: NextRequest) {
   try {
-    // Validate environment variables at runtime
-    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-      console.error('Missing Supabase environment variables');
-      return NextResponse.json(
-        { error: 'Service configuration error' },
-        { status: 500 }
-      );
-    }
+    // Get Supabase client lazily - only executes at runtime
+    const supabase = await getSupabaseClient();
 
     const { email } = await request.json();
 
@@ -50,7 +48,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('Server error:', error);
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { error: error instanceof Error ? error.message : 'Internal server error' },
       { status: 500 }
     );
   }
